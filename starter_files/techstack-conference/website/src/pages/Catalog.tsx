@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Search, Filter, Calendar, MapPin, Clock, ArrowRight, User } from 'lucide-react';
+import { Search, Filter, Calendar, MapPin, Clock, ArrowRight, User, Tag, Activity } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { SESSIONS, type Session } from '../data/sessions';
@@ -8,9 +8,13 @@ export const Catalog = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDay, setSelectedDay] = useState<string>('All');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedTrack, setSelectedTrack] = useState<string>('All');
+  const [selectedLevel, setSelectedLevel] = useState<string>('All');
 
   const days = ['All', 'Day 1', 'Day 2', 'Day 3'];
   const categories = ['All', 'Keynote', 'Breakout', 'Customer Story', 'Learning Lab', 'Expo'];
+  const tracks = ['All', 'AI', 'Backend', 'Frontend', 'DevOps', 'Cloud', 'Strategy', 'Mobile'];
+  const levels = ['All', 'Beginner', 'Intermediate', 'Advanced', 'All Levels'];
 
   const filteredSessions = useMemo<Session[]>(() => {
     return SESSIONS.filter(session => {
@@ -21,10 +25,12 @@ export const Catalog = () => {
       
       const matchesDay = selectedDay === 'All' || session.day === selectedDay;
       const matchesCategory = selectedCategory === 'All' || session.category === selectedCategory;
+      const matchesTrack = selectedTrack === 'All' || (session.details?.tracks || []).includes(selectedTrack);
+      const matchesLevel = selectedLevel === 'All' || session.details?.level === selectedLevel;
 
-      return matchesSearch && matchesDay && matchesCategory;
+      return matchesSearch && matchesDay && matchesCategory && matchesTrack && matchesLevel;
     });
-  }, [searchQuery, selectedDay, selectedCategory]);
+  }, [searchQuery, selectedDay, selectedCategory, selectedTrack, selectedLevel]);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12">
@@ -38,10 +44,10 @@ export const Catalog = () => {
 
         {/* Search and Filter Controls */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
-          <div className="flex flex-col lg:flex-row gap-6">
+          <div className="space-y-6">
             
             {/* Search */}
-            <div className="flex-1 relative">
+            <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Search className="h-5 w-5 text-slate-400" />
               </div>
@@ -55,9 +61,9 @@ export const Catalog = () => {
             </div>
 
             {/* Filters */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Day Filter */}
-              <div className="relative min-w-[140px]">
+              <div className="relative">
                 <select
                   value={selectedDay}
                   onChange={(e) => setSelectedDay(e.target.value)}
@@ -73,7 +79,7 @@ export const Catalog = () => {
               </div>
 
               {/* Category Filter */}
-              <div className="relative min-w-[180px]">
+              <div className="relative">
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
@@ -85,6 +91,38 @@ export const Catalog = () => {
                 </select>
                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
                   <Filter className="h-4 w-4" />
+                </div>
+              </div>
+
+              {/* Track Filter */}
+              <div className="relative">
+                <select
+                  value={selectedTrack}
+                  onChange={(e) => setSelectedTrack(e.target.value)}
+                  className="block w-full pl-3 pr-10 py-3 text-base border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white appearance-none cursor-pointer"
+                >
+                  {tracks.map((track) => (
+                    <option key={track} value={track}>{track}</option>
+                  ))}
+                </select>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+                  <Tag className="h-4 w-4" />
+                </div>
+              </div>
+
+              {/* Level Filter */}
+              <div className="relative">
+                <select
+                  value={selectedLevel}
+                  onChange={(e) => setSelectedLevel(e.target.value)}
+                  className="block w-full pl-3 pr-10 py-3 text-base border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white appearance-none cursor-pointer"
+                >
+                  {levels.map((level) => (
+                    <option key={level} value={level}>{level}</option>
+                  ))}
+                </select>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+                  <Activity className="h-4 w-4" />
                 </div>
               </div>
             </div>

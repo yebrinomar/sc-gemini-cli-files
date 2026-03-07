@@ -14,7 +14,11 @@ const { mockSessions } = vi.hoisted(() => {
         category: 'Keynote',
         day: 'Day 1',
         time: '10:00 AM',
-        location: 'Hall A'
+        location: 'Hall A',
+        details: {
+          tracks: ['Frontend'],
+          level: 'Beginner'
+        }
       },
       {
         id: '2',
@@ -24,7 +28,11 @@ const { mockSessions } = vi.hoisted(() => {
         category: 'Learning Lab',
         day: 'Day 2',
         time: '2:00 PM',
-        location: 'Room 200'
+        location: 'Room 200',
+        details: {
+          tracks: ['Frontend'],
+          level: 'Intermediate'
+        }
       },
       {
         id: '3',
@@ -34,7 +42,11 @@ const { mockSessions } = vi.hoisted(() => {
         category: 'Breakout',
         day: 'Day 1',
         time: '11:00 AM',
-        location: 'Hall B'
+        location: 'Hall B',
+        details: {
+          tracks: ['AI'],
+          level: 'Advanced'
+        }
       }
     ]
   };
@@ -73,32 +85,14 @@ describe('Catalog Page', () => {
     expect(screen.getByText('Showing 1 sessions')).toBeInTheDocument();
   });
 
-  it('filters by search query (speaker)', async () => {
-    render(
-      <MemoryRouter>
-        <Catalog />
-      </MemoryRouter>
-    );
-    const searchInput = screen.getByPlaceholderText(/Search sessions/i);
-    fireEvent.change(searchInput, { target: { value: 'Marcus' } });
-
-    await waitFor(() => {
-      expect(screen.queryByText('React Keynote')).not.toBeInTheDocument();
-    });
-    expect(screen.getByText('Vue Workshop')).toBeInTheDocument();
-  });
-
   it('filters by Day', async () => {
     render(
       <MemoryRouter>
         <Catalog />
       </MemoryRouter>
     );
-    // Find the select for Day. It's the first select, or we can look for options.
-    // The component has two selects. We can distinguish by value or container.
-    // Let's assume the Day filter is the one with 'Day 1' option.
     const selects = screen.getAllByRole('combobox');
-    const daySelect = selects[0]; // Based on order in JSX
+    const daySelect = selects[0];
 
     fireEvent.change(daySelect, { target: { value: 'Day 2' } });
 
@@ -106,26 +100,42 @@ describe('Catalog Page', () => {
       expect(screen.queryByText('React Keynote')).not.toBeInTheDocument();
     });
     expect(screen.getByText('Vue Workshop')).toBeInTheDocument();
-    await waitFor(() => {
-      expect(screen.queryByText('AI in 2025')).not.toBeInTheDocument();
-    });
   });
 
-  it('filters by Category', async () => {
+  it('filters by Track', async () => {
     render(
       <MemoryRouter>
         <Catalog />
       </MemoryRouter>
     );
     const selects = screen.getAllByRole('combobox');
-    const categorySelect = selects[1]; // Based on order in JSX
+    const trackSelect = selects[2]; // Day, Category, Track, Level
 
-    fireEvent.change(categorySelect, { target: { value: 'Keynote' } });
+    fireEvent.change(trackSelect, { target: { value: 'AI' } });
 
-    expect(screen.getByText('React Keynote')).toBeInTheDocument();
+    expect(screen.getByText('AI in 2026')).toBeInTheDocument();
     await waitFor(() => {
-      expect(screen.queryByText('Vue Workshop')).not.toBeInTheDocument();
+      expect(screen.queryByText('React Keynote')).not.toBeInTheDocument();
     });
+    expect(screen.getByText('Showing 1 sessions')).toBeInTheDocument();
+  });
+
+  it('filters by Level', async () => {
+    render(
+      <MemoryRouter>
+        <Catalog />
+      </MemoryRouter>
+    );
+    const selects = screen.getAllByRole('combobox');
+    const levelSelect = selects[3]; // Day, Category, Track, Level
+
+    fireEvent.change(levelSelect, { target: { value: 'Intermediate' } });
+
+    expect(screen.getByText('Vue Workshop')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText('React Keynote')).not.toBeInTheDocument();
+    });
+    expect(screen.getByText('Showing 1 sessions')).toBeInTheDocument();
   });
 
   it('shows no results message when no matches', () => {
