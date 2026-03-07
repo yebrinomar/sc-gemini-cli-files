@@ -19,8 +19,11 @@ us, and what to expect.
 talks (5-10 min), and workshops to keep energy levels high.
 
 ## 3. Attendee Experience
+*   **Code of Conduct:** Essential for every tech conference. Must be clearly posted on the website and at the venue to ensure a safe, inclusive environment.
 *   **Registration:** Do it before the event. QR code scanning is standard. We want
 to avoid "swag pickup" at the check-in desk; do that separately to reduce bottlenecks.
+*   **Networking ("Hallway Track"):** Intentionally leave 20-30 minute gaps between sessions. Attendees value spontaneous networking as much as formal talks.
+*   **AI Integration:** Use AI for personalized session recommendations and networking matchmaking through the event app.
 *   **Wi-Fi:** This is critical. Must secure a dedicated network for staff/speakers
 separate from attendees.
 *   **Inclusivity:**
@@ -33,6 +36,8 @@ Water stations should be mixed throughout the venue.
 *   **Signage:** You can't have too much signage. Floor decals are great for navigation.
 *   **Power:** Attendees always need to charge devices. Provide power strips
 in lounge areas, not just session rooms.
+*   **Sustainability:** Move away from "throwaway" swag and paper programs toward digital-first, eco-friendly options.
+*   **Cybersecurity:** Prioritize data privacy for all attendee information collected via registration and the mobile app.
 *   **Run of Show:** Have a minute-by-minute schedule for the AV team and
 stage managers.
 
