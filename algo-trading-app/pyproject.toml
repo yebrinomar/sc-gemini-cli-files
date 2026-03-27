@@ -1,0 +1,18 @@
+[project]
+name = "algo-trading-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "asyncpg>=0.31.0",
+    "ccxt>=4.5.44",
+    "fastapi>=0.135.2",
+    "httpx>=0.28.1",
+    "pandas==2.2.3",
+    "numpy==1.26.4",
+    "pytest>=9.0.2",
+    "sqlalchemy>=2.0.48",
+    "uvicorn[standard]>=0.42.0",
+]
